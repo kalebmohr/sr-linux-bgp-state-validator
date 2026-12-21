@@ -1,0 +1,17 @@
+name: srl-bgp-lab
+
+topology:
+  defaults:
+    enforce-startup-config: true
+  nodes:
+    Router1:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux:24.10
+      startup-config: router1-config.cli
+    Router2:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux:24.10
+      startup-config: router2-config.cli
+
+  links:
+    - endpoints: ["Router1:ethernet-1/1", "Router2:ethernet-1/1"]
