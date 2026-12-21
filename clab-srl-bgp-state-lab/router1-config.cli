@@ -1,0 +1,28 @@
+set / interface ethernet-1/1 admin-state enable
+set / interface ethernet-1/1 subinterface 0 admin-state enable
+set / interface ethernet-1/1 subinterface 0 ipv4 admin-state enable
+set / interface ethernet-1/1 subinterface 0 ipv4 address 10.0.12.1/30
+
+set / interface lo0 admin-state enable
+set / interface lo0 subinterface 0 admin-state enable
+set / interface lo0 subinterface 0 ipv4 admin-state enable
+set / interface lo0 subinterface 0 ipv4 address 10.1.0.1/32
+
+set / routing-policy policy export-local default-action policy-result reject
+set / routing-policy policy export-local statement 10 match protocol local
+set / routing-policy policy export-local statement 10 action policy-result accept
+
+set / network-instance default type default
+set / network-instance default admin-state enable
+set / network-instance default interface ethernet-1/1.0
+set / network-instance default interface lo0.0
+
+set / network-instance default protocols bgp admin-state enable
+set / network-instance default protocols bgp autonomous-system 65001
+set / network-instance default protocols bgp router-id 10.1.0.1
+set / network-instance default protocols bgp afi-safi ipv4-unicast admin-state enable
+set / network-instance default protocols bgp group ebgp-peers admin-state enable
+set / network-instance default protocols bgp group ebgp-peers peer-as 65002
+set / network-instance default protocols bgp group ebgp-peers export-policy [ export-local ]
+set / network-instance default protocols bgp neighbor 10.0.12.2 admin-state enable
+set / network-instance default protocols bgp neighbor 10.0.12.2 peer-group ebgp-peers
